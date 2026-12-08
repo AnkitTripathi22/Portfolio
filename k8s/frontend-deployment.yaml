@@ -33,11 +33,11 @@ spec:
               cpu: "500m"
               memory: "512Mi"
           env:
-            - name: NEXT_PUBLIC_API_URL
+            - name: BACKEND_API_URL
               valueFrom:
                 configMapKeyRef:
                   name: portfolio-config
-                  key: NEXT_PUBLIC_API_URL
+                  key: BACKEND_API_URL
           readinessProbe:
             httpGet:
               path: /

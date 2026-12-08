@@ -86,7 +86,15 @@ def seed_database(db: Session) -> None:
         else:
             logger.warning("ADMIN_PASSWORD is empty; skipping initial admin account creation.")
     else:
-        logger.info("Admin account already exists.")
+        if settings.ADMIN_PASSWORD and user_repo.sync_admin_credentials(
+            db=db,
+            user=admin_user,
+            email=settings.ADMIN_EMAIL,
+            password=settings.ADMIN_PASSWORD,
+        ):
+            logger.info("Admin credentials synchronized from environment configuration.")
+        else:
+            logger.info("Admin account already exists.")
 
     # 2. Seed projects if table is empty
     if project_repo.count(db) == 0:

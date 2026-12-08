@@ -64,6 +64,7 @@ services:
     container_name: portfolio_frontend
     restart: unless-stopped
     environment:
+      - BACKEND_API_URL=http://fastapi-backend:8000
       - NEXT_PUBLIC_API_URL=${NEXT_PUBLIC_API_URL:-http://localhost:8000}
     ports:
       - "3000:3000"

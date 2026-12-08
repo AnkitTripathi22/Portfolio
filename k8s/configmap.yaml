@@ -10,4 +10,5 @@ data:
   POSTGRES_PORT: "5432"
   USE_SQLITE_FALLBACK: "false"
   BACKEND_CORS_ORIGINS: "http://localhost:3000,http://localhost"
-  NEXT_PUBLIC_API_URL: "http://localhost:8000"
+  BACKEND_API_URL: "http://portfolio-backend:8000"
+  NEXT_PUBLIC_API_URL: "http://portfolio-backend:8000"

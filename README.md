@@ -104,7 +104,7 @@ docker compose up --build -d
    cp k8s/secrets.example.yaml k8s/secrets.yaml
    ```
 2. Build or load container images (`portfolio-backend:latest` and `portfolio-frontend:latest`).
-   > Note: Because Next.js embeds `NEXT_PUBLIC_API_URL` at build time, build `frontend` with `--build-arg NEXT_PUBLIC_API_URL=<YOUR_PUBLIC_BACKEND_URL>` before deploying to a cluster.
+   > Note: The frontend proxies `/api/*` requests server-side via Next.js (`BACKEND_API_URL=http://portfolio-backend:8000`), so no public backend ingress or browser CORS setup is required inside the cluster.
 3. Apply manifests:
    ```bash
    kubectl apply -f k8s/configmap.yaml
@@ -127,12 +127,12 @@ This repository includes a Render Blueprint ([render.yaml](render.yaml)) that pr
 1. In Render Dashboard, go to **New + -> Blueprint** and connect this GitHub repository.
 2. When prompted for `sync: false` variables:
    - **Backend (`portfolio-backend`)**:
-     - `ADMIN_PASSWORD`: strong password for `/login`
+     - `ADMIN_PASSWORD`: strong password for `/login` (changing this later automatically updates the admin password on restart)
      - `ADMIN_EMAIL`: your admin email
-     - `BACKEND_CORS_ORIGINS`: set to your frontend URL (e.g. `https://portfolio-frontend.onrender.com`)
+     - `BACKEND_CORS_ORIGINS`: set to your frontend URL (optional for same-origin proxy calls)
    - **Frontend (`portfolio-frontend`)**:
-     - `NEXT_PUBLIC_API_URL`: set to your deployed backend URL (e.g. `https://portfolio-backend.onrender.com`)
-3. Once `portfolio-backend` is live and you have its exact `.onrender.com` URL, ensure `NEXT_PUBLIC_API_URL` on `portfolio-frontend` matches it and trigger a **Manual Deploy -> Clear build cache & deploy** on `portfolio-frontend` so Next.js bakes the live backend URL into the client bundle, and ensure `BACKEND_CORS_ORIGINS` on `portfolio-backend` matches your frontend URL.
+     - `NEXT_PUBLIC_API_URL`: set to your deployed backend URL (e.g. `https://portfolio-backend-xxxx.onrender.com`)
+3. Once `portfolio-backend` is live, make sure `NEXT_PUBLIC_API_URL` (or `BACKEND_API_URL`) on `portfolio-frontend` has the exact `https://...onrender.com` backend URL. Browser requests go same-origin to `/api/*` and are proxied server-side to FastAPI, avoiding browser CORS errors.
 
 ---
 

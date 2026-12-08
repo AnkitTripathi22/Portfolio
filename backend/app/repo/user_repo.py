@@ -32,6 +32,22 @@ class UserRepository:
         return db_user
 
     @staticmethod
+    def sync_admin_credentials(db: Session, user: User, email: str, password: str) -> bool:
+        """Sync admin email/password from environment configuration if changed."""
+        updated = False
+        if password and not verify_password(password, user.hashed_password):
+            user.hashed_password = get_password_hash(password)
+            updated = True
+        if email and user.email != email:
+            user.email = email
+            updated = True
+        if updated:
+            db.add(user)
+            db.commit()
+            db.refresh(user)
+        return updated
+
+    @staticmethod
     def authenticate(db: Session, username: str, password: str) -> Optional[User]:
         user = UserRepository.get_by_username(db, username)
         if not user:

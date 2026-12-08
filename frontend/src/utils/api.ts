@@ -9,7 +9,14 @@ import {
   User,
 } from '@/types';
 
-const API_BASE = process.env.NEXT_PUBLIC_API_URL || 'http://localhost:8000';
+// Browser calls same-origin /api/* which is proxied by Next.js server to backend
+const API_BASE =
+  typeof window !== 'undefined'
+    ? ''
+    : (process.env.BACKEND_API_URL || process.env.NEXT_PUBLIC_API_URL || 'http://localhost:8000').replace(
+        /\/+$/,
+        ''
+      );
 
 export const authStorage = {
   getToken: (): string | null => {
