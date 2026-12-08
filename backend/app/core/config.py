@@ -1,9 +1,9 @@
 import json
 import logging
 import secrets
-from typing import List, Union
+from typing import Annotated, List, Union
 from pydantic import field_validator, model_validator
-from pydantic_settings import BaseSettings
+from pydantic_settings import BaseSettings, NoDecode
 
 logger = logging.getLogger(__name__)
 
@@ -39,7 +39,7 @@ class Settings(BaseSettings):
     SQLITE_URL: str = "sqlite:///./portfolio.db"
 
     # CORS - accepts JSON array, comma-separated URLs, or "*"
-    BACKEND_CORS_ORIGINS: List[str] = [
+    BACKEND_CORS_ORIGINS: Annotated[List[str], NoDecode] = [
         "http://localhost:3000",
         "http://127.0.0.1:3000",
         "http://localhost",
