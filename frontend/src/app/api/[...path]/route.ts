@@ -9,7 +9,7 @@ const getBackendBaseUrl = (): string => {
     'http://localhost:8000'
   ).trim();
 
-  const normalized = raw.replace(/\/+$/, '');
+  const normalized = raw.replace(/\/+$/, '').replace(/\/api$/i, '');
   if (normalized.startsWith('http://') || normalized.startsWith('https://')) {
     return normalized;
   }
@@ -64,8 +64,19 @@ async function proxyRequest(
     }
 
     const responseText = await upstreamResponse.text();
+    const upstreamType = upstreamResponse.headers.get('content-type') || '';
+
+    if (upstreamResponse.status === 404 && !upstreamType.includes('application/json')) {
+      return NextResponse.json(
+        {
+          detail:
+            'Backend API URL returned 404 Not Found. Verify NEXT_PUBLIC_API_URL / BACKEND_API_URL in your frontend environment settings.',
+        },
+        { status: 502 }
+      );
+    }
+
     const responseHeaders = new Headers();
-    const upstreamType = upstreamResponse.headers.get('content-type');
     if (upstreamType) {
       responseHeaders.set('content-type', upstreamType);
     }

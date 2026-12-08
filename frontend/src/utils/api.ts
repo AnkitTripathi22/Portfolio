@@ -121,7 +121,11 @@ export const api = {
     });
     if (!res.ok) {
       const err = await res.json().catch(() => ({}));
-      throw new Error(err.detail || 'Invalid username or password');
+      const fallbackMsg =
+        res.status === 401
+          ? 'Invalid username or password'
+          : `Authentication service error (HTTP ${res.status})`;
+      throw new Error(err.detail || fallbackMsg);
     }
     return res.json();
   },
