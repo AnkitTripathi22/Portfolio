@@ -20,8 +20,8 @@ const TIMELINE_DATA = [
   },
   {
     period: '2021 - 2025',
-    role: 'B.Tech in Computer Science & Engineering',
-    company: 'Institute of Technology',
+    role: 'B.Tech in Computer Science & Engineering-Data Science',
+    company: 'Oriental College of Technology, Bhopal',
     description:
       'Graduated with distinction. Core coursework in Data Structures, Algorithms, Distributed Systems, Operating Systems, Database Management Systems, and Software Architecture.',
     technologies: ['C++', 'Python', 'Computer Networks', 'DBMS', 'OOPS', 'Software Engineering', 'DSA'],
