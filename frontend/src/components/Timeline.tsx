@@ -8,15 +8,15 @@ const TIMELINE_DATA = [
     company: 'Miracle ITES and VLTD Pvt Ltd,',
     description:
       'Architecting resilient distributed microservices using FastAPI, Redis caching, and Next.js frontend interfaces. Reduced average API latency by 38% through query optimization and connection pooling.',
-    technologies: ['FastAPI', 'Next.js', 'TypeScript', 'PostgreSQL', 'Docker', 'Redis', 'Kubernetes'],
+    technologies: ['Python FastAPI', 'Next.js', 'TypeScript', 'PostgreSQL', 'Docker', 'Redis', 'Kubernetes', 'AWS'],
   },
   {
     period: 'Sep 2025 - Nov 2025',
     role: 'MERN Stack Developer Intern',
     company: 'Sky Info Group, Bhopal',
     description:
-      'Developed the backend for an ED-Tech platform, using Node.js, Express.js, and MongoDB. This backend enables users to create, consume, and rate educational content.',
-    technologies: ['Python', 'SQLAlchemy', 'PostgreSQL',  'GitOps'],
+      'Developed the backend for an ED-Tech platform, using Node.js, Express.js, and MongoDB. This backend enables users to create, consume, and rate educational content.Built responsive, component-based React.js interfaces for creating, consuming, and rating educational content.',
+    technologies: ['Node.js', 'Express.js', 'MongoDB', 'React.js',  'GitOps'],
   },
   {
     period: '2021 - 2025',
